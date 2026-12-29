@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// VidyaSetu AI V6.0 — Deny-by-default Firestore security rules.
+// All reads and writes are strictly mediated by the authenticated Express/Socket.IO backend
+// using the Firebase Admin SDK (with application-level RBAC and room isolation).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+VidyaSetu AI
+Copyright 2026 VidyaSetu AI Contributors
+
+This product includes software developed as part of the VidyaSetu AI
+project for the Google Gemini 4 Sprints hackathon.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Third-Party Dependencies
+------------------------
+This repository uses third-party open-source packages resolved via npm
+and documented in package-lock.json and the CycloneDX 1.5 SBOM.
+Direct and transitive licenses across the 591 locked packages include:
+- MIT (415 packages, including busboy, limiter, and streamsearch)
+- Apache-2.0 (119 packages)
+- ISC (23 packages)
+- BSD-3-Clause (13 packages)
+- MPL-2.0 (12 packages; file-level copyleft, unmodified npm dependencies)
+- BlueOak-1.0.0 (3 packages)
+- 0BSD (3 packages)
+- BSD-2-Clause (1 package)
+- (MIT AND Zlib) (1 package)
+- CC-BY-4.0 (1 package)
+
+No GPL or AGPL dependencies are included. Third-party trademarks
+(including Google, Gemini, Google Cloud, and Firebase) remain the
+property of their respective owners. VidyaSetu AI is an independent
+project and is not affiliated with or endorsed by Google.

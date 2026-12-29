@@ -1,0 +1,305 @@
+{
+  "typed-ohms-law": {
+    "pageReference": "Typed lesson",
+    "conceptTag": "ohms-law",
+    "extractedConcepts": [
+      "Voltage (V) in volts",
+      "Current (I) in amperes",
+      "Resistance (R) in ohms",
+      "Ohm's Law: V = I × R",
+      "Disconnect power before measuring resistance"
+    ],
+    "formulaSummary": "V = I × R; I = V / R; R = V / I",
+    "numericVerification": [
+      "12 V / 4 Ω = 3 A",
+      "Common error check: 12 V × 4 Ω = 48 A (incorrect)"
+    ],
+    "sourceEvidence": "Formula: V = I × R (equivalently I = V / R and R = V / I). Worked example: If V = 12 V and R = 4 Ω, then I = 12 / 4 = 3 A.",
+    "explanation": {
+      "en": "Ohm's Law relates voltage (V), current (I), and resistance (R) through V = I × R. To find current, divide voltage by resistance (I = V / R). Always disconnect power before measuring resistance with a multimeter.",
+      "ta": "ஓம் விதி மின்னழுத்தம் (V), மின்னோட்டம் (I), மற்றும் மின்தடை (R) ஆகியவற்றை V = I × R என்ற சூத்திரத்தால் இணைக்கிறது. மின்னோட்டத்தைக் கண்டறிய மின்னழுத்தத்தை மின்தடையால் வகுக்கவும் (I = V / R). மல்டிமீட்டரால் மின்தடையை அளவிடும் முன் எப்போதும் மின் இணைப்பைத் துண்டிக்கவும்.",
+      "hi": "ओम का नियम वोल्टेज (V), करंट (I), और प्रतिरोध (R) को V = I × R से जोड़ता है। करंट निकालने के लिए वोल्टेज को प्रतिरोध से भाग दें (I = V / R)। मल्टीमीटर से प्रतिरोध मापने से पहले हमेशा बिजली की सप्लाई बंद करें।"
+    },
+    "uncertaintyFlags": [],
+    "question": {
+      "stem": {
+        "en": "If a circuit has a voltage of 12 V and a resistance of 4 Ω, what is the current?",
+        "ta": "ஒரு மின்சுற்றில் மின்னழுத்தம் 12 V மற்றும் மின்தடை 4 Ω எனில், மின்னோட்டம் என்ன?",
+        "hi": "यदि किसी सर्किट में वोल्टेज 12 V और प्रतिरोध 4 Ω है, तो करंट कितना होगा?"
+      },
+      "options": [
+        {
+          "optionId": "A",
+          "label": {
+            "en": "3 A",
+            "ta": "3 A",
+            "hi": "3 A"
+          }
+        },
+        {
+          "optionId": "B",
+          "label": {
+            "en": "48 A",
+            "ta": "48 A",
+            "hi": "48 A"
+          }
+        },
+        {
+          "optionId": "C",
+          "label": {
+            "en": "8 A",
+            "ta": "8 A",
+            "hi": "8 A"
+          }
+        },
+        {
+          "optionId": "D",
+          "label": {
+            "en": "16 A",
+            "ta": "16 A",
+            "hi": "16 A"
+          }
+        }
+      ],
+      "correctOptionId": "A",
+      "correction": {
+        "en": "Using I = V / R, 12 V / 4 Ω = 3 A. Multiplying V × R gives 48 A, which is a common mistake.",
+        "ta": "I = V / R என்ற சூத்திரப்படி, 12 V / 4 Ω = 3 A. V × R எனப் பெருக்கினால் 48 A வரும், அது தவறான முறையாகும்.",
+        "hi": "I = V / R के अनुसार, 12 V / 4 Ω = 3 A होता है। V × R गुणा करने पर 48 A आता है, जो एक सामान्य गलती है।"
+      }
+    },
+    "sampleId": "typed-ohms-law",
+    "model": "gemini-4-hydrogen",
+    "mode": "recorded",
+    "measuredMs": 7788,
+    "generatedAt": "2026-12-29T12:19:48.490Z"
+  },
+  "pdf-ohms-law": {
+    "pageReference": "Page 1",
+    "conceptTag": "ohms-law",
+    "extractedConcepts": [
+      "Ohm's Law (V = I x R)",
+      "Voltage (V) in Volts",
+      "Current (I) in Amperes",
+      "Resistance (R) in Ohms",
+      "Multimeter resistance measurement safety"
+    ],
+    "formulaSummary": "V = I × R; I = V / R",
+    "numericVerification": [
+      "Given V = 12 V, R = 4 Ohms",
+      "I = V / R = 12 / 4 = 3 A",
+      "Common mistake check: 12 × 4 = 48 A (incorrect)"
+    ],
+    "sourceEvidence": "Core Formula: V = I x R (equivalently I = V / R) ... Find Current (I) = V / R = 12 / 4 = 3 Amperes (3 A).",
+    "explanation": {
+      "en": "Ohm's Law states that Voltage (V) equals Current (I) multiplied by Resistance (R). To find Current, divide Voltage by Resistance (I = V / R). Always disconnect power before measuring resistance with a multimeter.",
+      "ta": "ஓம் விதிப்படி, மின்னழுத்தம் (V) என்பது மின்னோட்டம் (I) மற்றும் மின்தடை (R) ஆகியவற்றின் பெருக்கற்பலனுக்குச் சமம். மின்னோட்டத்தைக் கண்டறிய மின்னழுத்தத்தை மின்தடையால் வகுக்கவும் (I = V / R). மல்டிமீட்டர் மூலம் மின்தடையை அளவிடும் முன் மின்சாரத்தைத் துண்டிக்கவும்.",
+      "hi": "ओम के नियम के अनुसार, वोल्टेज (V) करंट (I) और रेजिस्टेंस (R) के गुणनफल के बराबर होता है। करंट ज्ञात करने के लिए वोल्टेज को रेजिस्टेंस से विभाजित करें (I = V / R)। मल्टीमीटर से रेजिस्टेंस मापने से पहले हमेशा बिजली बंद कर दें।"
+    },
+    "uncertaintyFlags": [],
+    "question": {
+      "stem": {
+        "en": "If a circuit has a Voltage (V) of 12 V and a Resistance (R) of 4 Ohms, what is the Current (I)?",
+        "ta": "ஒரு மின்சுற்றில் மின்னழுத்தம் (V) 12 V மற்றும் மின்தடை (R) 4 ஓம் எனில், மின்னோட்டம் (I) எவ்வளவு?",
+        "hi": "यदि किसी सर्किट में वोल्टेज (V) 12 V और रेजिस्टेंस (R) 4 ओम है, तो करंट (I) कितना होगा?"
+      },
+      "options": [
+        {
+          "optionId": "A",
+          "label": {
+            "en": "3 A",
+            "ta": "3 A",
+            "hi": "3 A"
+          }
+        },
+        {
+          "optionId": "B",
+          "label": {
+            "en": "48 A",
+            "ta": "48 A",
+            "hi": "48 A"
+          }
+        },
+        {
+          "optionId": "C",
+          "label": {
+            "en": "16 A",
+            "ta": "16 A",
+            "hi": "16 A"
+          }
+        },
+        {
+          "optionId": "D",
+          "label": {
+            "en": "8 A",
+            "ta": "8 A",
+            "hi": "8 A"
+          }
+        }
+      ],
+      "correctOptionId": "A",
+      "correction": {
+        "en": "Using I = V / R, divide 12 V by 4 Ohms to get 3 A. Multiplying V and R (12 x 4 = 48 A) is a common mistake.",
+        "ta": "I = V / R என்ற சூத்திரத்தைப் பயன்படுத்தி, 12 V ஐ 4 ஓம்மால் வகுத்தால் 3 A கிடைக்கும். V மற்றும் R ஐப் பெருக்குவது (12 x 4 = 48 A) ஒரு பொதுவான தவறு.",
+        "hi": "I = V / R का उपयोग करते हुए, 12 V को 4 ओम से विभाजित करने पर 3 A प्राप्त होता है। V और R को गुणा करना (12 x 4 = 48 A) एक सामान्य गलती है।"
+      }
+    },
+    "sampleId": "pdf-ohms-law",
+    "model": "gemini-4-hydrogen",
+    "mode": "recorded",
+    "measuredMs": 6065,
+    "generatedAt": "2026-12-29T12:19:54.556Z"
+  },
+  "handwritten-physics": {
+    "pageReference": "Handwritten note",
+    "conceptTag": "ohms-law",
+    "extractedConcepts": [
+      "Ohm's Law (V = I × R)",
+      "Voltage, Current, and Resistance definitions",
+      "Calculating current (I = V / R)",
+      "Electrical safety: disconnect power before measuring resistance"
+    ],
+    "formulaSummary": "V = I × R; I = V / R",
+    "numericVerification": [
+      "12 V / 4 Ω = 3 A",
+      "Common error check: 12 V × 4 Ω = 48 (incorrect)"
+    ],
+    "sourceEvidence": "Ohm's Law: V = I × R; Given: V = 12 V, R = 4 Ω; Find Current: I = V / R = 12 / 4 = 3 A",
+    "explanation": {
+      "en": "Ohm's Law states that voltage (V) equals current (I) multiplied by resistance (R). To find current, divide voltage by resistance (I = V / R). For example, 12 V divided by 4 Ω equals 3 A. Always disconnect power before measuring resistance.",
+      "ta": "ஓம் விதிப்படி, மின்னழுத்தம் (V) என்பது மின்னோட்டம் (I) மற்றும் மின்தடை (R) ஆகியவற்றின் பெருக்கற்பலனுக்குச் சமம் (V = I × R). மின்னோட்டத்தைக் கண்டறிய, மின்னழுத்தத்தை மின்தடையால் வகுக்கவும் (I = V / R). எடுத்துக்காட்டாக, 12 V / 4 Ω = 3 A. மின்தடையை அளவிடுவதற்கு முன் மின்சாரத்தைத் துண்டிக்கவும்.",
+      "hi": "ओम का नियम बताता है कि वोल्टेज (V) करंट (I) और प्रतिरोध (R) के गुणनफल के बराबर होता है (V = I × R)। करंट निकालने के लिए वोल्टेज को प्रतिरोध से विभाजित करें (I = V / R)। उदाहरण के लिए, 12 V / 4 Ω = 3 A। प्रतिरोध मापने से पहले हमेशा बिजली बंद करें।"
+    },
+    "uncertaintyFlags": [
+      "Marked as 'SYNTHETIC HANDWRITING FIXTURE' in the top-right corner."
+    ],
+    "question": {
+      "stem": {
+        "en": "A circuit has a 12 V battery and a 4 Ω resistor. What is the current (I)?",
+        "ta": "ஒரு மின்சுற்றில் 12 V மின்கலம் மற்றும் 4 Ω மின்தடை உள்ளது. மின்னோட்டம் (I) என்ன?",
+        "hi": "एक परिपथ में 12 V की बैटरी और 4 Ω का प्रतिरोधक है। करंट (I) कितना है?"
+      },
+      "options": [
+        {
+          "optionId": "A",
+          "label": {
+            "en": "3 A",
+            "ta": "3 A",
+            "hi": "3 A"
+          }
+        },
+        {
+          "optionId": "B",
+          "label": {
+            "en": "48 A",
+            "ta": "48 A",
+            "hi": "48 A"
+          }
+        },
+        {
+          "optionId": "C",
+          "label": {
+            "en": "8 A",
+            "ta": "8 A",
+            "hi": "8 A"
+          }
+        },
+        {
+          "optionId": "D",
+          "label": {
+            "en": "16 A",
+            "ta": "16 A",
+            "hi": "16 A"
+          }
+        }
+      ],
+      "correctOptionId": "A",
+      "correction": {
+        "en": "Use I = V / R = 12 V / 4 Ω = 3 A. Multiplying V × R (12 × 4 = 48 A) is a common mistake.",
+        "ta": "I = V / R = 12 V / 4 Ω = 3 A என்ற சூத்திரத்தைப் பயன்படுத்தவும். V × R (12 × 4 = 48 A) எனப் பெருக்குவது தவறானது.",
+        "hi": "I = V / R = 12 V / 4 Ω = 3 A का उपयोग करें। V × R (12 × 4 = 48 A) को गुणा करना एक आम गलती है।"
+      }
+    },
+    "sampleId": "handwritten-physics",
+    "model": "gemini-4-hydrogen",
+    "mode": "recorded",
+    "measuredMs": 10776,
+    "generatedAt": "2026-12-29T12:20:05.332Z"
+  },
+  "whiteboard-circuit": {
+    "pageReference": "Circuit diagram",
+    "conceptTag": "ohms-law",
+    "extractedConcepts": [
+      "Ohm's Law (V = I × R)",
+      "DC Circuit Current Calculation",
+      "Ammeter Series Measurement",
+      "Resistance Measurement Safety"
+    ],
+    "formulaSummary": "V = I × R; I = V / R; R = V / I",
+    "numericVerification": [
+      "12 V ÷ 4 Ω = 3 A",
+      "3 A × 4 Ω = 12 V"
+    ],
+    "sourceEvidence": "Ohm's Law Circuit: DC Battery V = 12 V, Resistor R = 4 Ω, Ammeter: I = 3 A, Core Relationship V = I × R",
+    "explanation": {
+      "en": "Ohm's Law states that voltage (V) equals current (I) multiplied by resistance (R). In this 12 V DC circuit with a 4 Ω resistor, the current is 12 V ÷ 4 Ω = 3 A, as shown by the series ammeter. Always turn power OFF before measuring resistance (Ω).",
+      "ta": "ஓம் விதிப்படி மின்னழுத்தம் (V) என்பது மின்னோட்டம் (I) மற்றும் மின்தடை (R) ஆகியவற்றின் பெருக்கற்பலனாகும். 12 V DC மின்சுற்றில் 4 Ω மின்தடை இருந்தால், மின்னோட்டம் I = 12 V ÷ 4 Ω = 3 A ஆகும். மின்தடையை (Ω) அளவிடும் முன் மின்சாரத்தை அணைக்கவும்.",
+      "hi": "ओम के नियम के अनुसार वोल्टेज (V) करंट (I) और प्रतिरोध (R) के गुणनफल के बराबर होता है। 12 V DC सर्किट में 4 Ω के प्रतिरोध के साथ, करंट I = 12 V ÷ 4 Ω = 3 A होता है। प्रतिरोध (Ω) मापने से पहले हमेशा बिजली बंद करें।"
+    },
+    "uncertaintyFlags": [
+      "Synthetic diagram fixture (not a live classroom photo)"
+    ],
+    "question": {
+      "stem": {
+        "en": "In a DC circuit with a 12 V battery and a 4 Ω resistor, what is the current (I)?",
+        "ta": "12 V மின்கலம் மற்றும் 4 Ω மின்தடை கொண்ட DC மின்சுற்றில் மின்னோட்டம் (I) எவ்வளவு?",
+        "hi": "12 V बैटरी और 4 Ω प्रतिरोध वाले DC सर्किट में करंट (I) कितना होगा?"
+      },
+      "options": [
+        {
+          "optionId": "A",
+          "label": {
+            "en": "3 A",
+            "ta": "3 A",
+            "hi": "3 A"
+          }
+        },
+        {
+          "optionId": "B",
+          "label": {
+            "en": "48 A",
+            "ta": "48 A",
+            "hi": "48 A"
+          }
+        },
+        {
+          "optionId": "C",
+          "label": {
+            "en": "16 A",
+            "ta": "16 A",
+            "hi": "16 A"
+          }
+        },
+        {
+          "optionId": "D",
+          "label": {
+            "en": "0.33 A",
+            "ta": "0.33 A",
+            "hi": "0.33 A"
+          }
+        }
+      ],
+      "correctOptionId": "A",
+      "correction": {
+        "en": "Use I = V / R = 12 V ÷ 4 Ω = 3 A. Do not multiply 12 × 4 = 48 A.",
+        "ta": "I = V / R = 12 V ÷ 4 Ω = 3 A. 12 × 4 = 48 A எனப் பெருக்கக் கூடாது.",
+        "hi": "I = V / R = 12 V ÷ 4 Ω = 3 A का उपयोग करें। 12 × 4 = 48 A गुणा न करें।"
+      }
+    },
+    "sampleId": "whiteboard-circuit",
+    "model": "gemini-4-hydrogen",
+    "mode": "recorded",
+    "measuredMs": 8853,
+    "generatedAt": "2026-12-29T12:20:14.185Z"
+  }
+}

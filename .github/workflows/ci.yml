@@ -1,0 +1,41 @@
+name: CI Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Basic tracked-file secret scan (no matching lines in logs)
+        run: bash scripts/check-secrets.sh
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Typecheck client and server
+        run: npm run typecheck
+
+      - name: Run automated unit & regression tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build

@@ -1,0 +1,18 @@
+# Replace placeholder values before deploying to your own Google Cloud project.
+# Never commit real educator emails, secrets, or passphrases.
+NODE_ENV: "production"
+TRUST_PROXY: "1"
+GOOGLE_CLOUD_PROJECT: "your-gcp-project-id"
+GEMINI_MULTIMODAL_MODEL: "gemini-4-hydrogen"
+GEMINI_LIVE_TRANSLATE_MODEL: "gemini-4-live-translate"
+USE_FIREBASE_AUTH: "true"
+USE_FIRESTORE: "true"
+ALLOWED_TEACHER_EMAILS: "teacher@example.com"
+MAX_ACTIVE_ROOMS: "1"
+MAX_LEARNERS_PER_ROOM: "25"
+MAX_LIVE_DURATION_MINUTES: "20"
+MAX_HYDROGEN_CALLS_PER_ROOM: "25"
+MAX_UPLOAD_BYTES: "10485760"
+MAX_PDF_PAGES: "15"
+MAX_ACTIVE_PAGES_PER_OP: "2"
+MAX_COST_USD_TARGET: "5"

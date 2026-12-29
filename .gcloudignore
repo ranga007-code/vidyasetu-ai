@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+node_modules
+dist
+coverage
+fixtures
+qa-artifacts
+SUBMISSION_PACKAGE
+tests
+*.log
+.DS_Store
+*.pem
+*.key
+*credentials*.json
+*service-account*.json

@@ -1,0 +1,25 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+coverage/
+
+# Local credentials & keys
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*service-account*.json
+application_default_credentials.json
+gcloud-key.json
+.gcloud/
+.config/gcloud/
+
+# Logs & OS junk
+*.log
+.DS_Store
