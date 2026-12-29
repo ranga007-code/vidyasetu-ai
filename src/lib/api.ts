@@ -83,6 +83,11 @@ export const api = {
       body: JSON.stringify({ idToken }),
     }),
 
+  logout: () =>
+    request<{ ok: boolean; revoked: boolean }>("/api/auth/logout", {
+      method: "POST",
+    }),
+
   passphraseTeacherLogin: (email: string, displayName: string, passphrase: string) =>
     request<{ token: string; session: AuthSession }>("/api/auth/teacher-passphrase", {
       method: "POST",

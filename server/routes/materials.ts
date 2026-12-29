@@ -73,7 +73,7 @@ export function createMaterialsRouter(hub: ClassroomSocketHub): Router {
   ) => {
     try {
       const classroomId = String(req.params.id);
-      const bucket = store.requireTeacherOwner(classroomId, req.auth!.uid);
+      const bucket = store.requireTeacherOwner(classroomId, req.auth!.uid, req.auth!.role);
       if (bucket.summary.status !== "active") {
         res.status(409).json({ error: "Classroom is closed." });
         return;
@@ -95,7 +95,7 @@ export function createMaterialsRouter(hub: ClassroomSocketHub): Router {
     async (req, res) => {
       try {
         const classroomId = String(req.params.id);
-        store.requireTeacherOwner(classroomId, req.auth!.uid);
+        store.requireTeacherOwner(classroomId, req.auth!.uid, req.auth!.role);
 
         const file = req.file;
         if (!file) {
@@ -156,7 +156,7 @@ export function createMaterialsRouter(hub: ClassroomSocketHub): Router {
           buffer: file.buffer,
         });
 
-        hub.emitPointer(classroomId, store.requireTeacherOwner(classroomId, req.auth!.uid).summary.activePointer);
+        hub.emitPointer(classroomId, store.requireTeacherOwner(classroomId, req.auth!.uid, req.auth!.role).summary.activePointer);
 
         res.status(201).json({
           material: {
@@ -246,7 +246,7 @@ export function createMaterialsRouter(hub: ClassroomSocketHub): Router {
     async (req, res) => {
       try {
         const classroomId = String(req.params.id);
-        store.requireTeacherOwner(classroomId, req.auth!.uid);
+        store.requireTeacherOwner(classroomId, req.auth!.uid, req.auth!.role);
         const material = store.getMaterial(classroomId, String(req.params.mid));
         if (!material) {
           res.status(404).json({ error: "Material not found." });

@@ -227,7 +227,7 @@ export function createClassroomRouter(hub: ClassroomSocketHub): Router {
   // Full state hydration (strictly scoped by role — zero DRAFT or answerKeys for learners)
   router.get("/classrooms/:id/state", requireAuth, (req, res) => {
     try {
-      const state = store.buildStatePayload(String(req.params.id), req.auth!.uid);
+      const state = store.buildStatePayload(String(req.params.id), req.auth!.uid, req.auth!.role);
       res.json(state);
     } catch (err: unknown) {
       const e = err as { status?: number; message?: string };

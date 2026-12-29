@@ -3,6 +3,8 @@ import path from "node:path";
 import fs from "node:fs";
 import express from "express";
 import { config, hasGeminiApiKey } from "./config.js";
+import { hydrateRevokedTokens } from "./auth.js";
+import { firestoreRepo } from "./persistence.js";
 import { attachSocketHub } from "./socket.js";
 import { createClassroomRouter } from "./routes/classrooms.js";
 import { createMaterialsRouter } from "./routes/materials.js";
@@ -135,6 +137,9 @@ async function start() {
     try {
       const hydrated = await store.hydrateFromFirestore();
       console.log(`[firestore] hydrated ${hydrated} active classroom(s)`);
+      const revoked = await firestoreRepo.loadRevokedTokens();
+      const loadedRevoked = hydrateRevokedTokens(revoked);
+      console.log(`[firestore] hydrated ${loadedRevoked} active revoked session token(s)`);
     } catch (err) {
       console.error("[firestore] startup hydration warning:", err instanceof Error ? err.message : err);
     }

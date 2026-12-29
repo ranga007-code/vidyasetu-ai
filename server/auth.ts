@@ -3,6 +3,7 @@ import type { NextFunction, Request, Response } from "express";
 import type { AuthSession, Role } from "../shared/contracts.js";
 import { config } from "./config.js";
 import { getAdminAuth } from "./firebase.js";
+import { firestoreRepo } from "./persistence.js";
 
 const SIGNING_SECRET = (() => {
   const configured = config.sessionSigningSecret.trim();
@@ -32,11 +33,32 @@ export function revokeSignedToken(raw: string | undefined): boolean {
     for (const [h, e] of revokedTokenHashes.entries()) {
       if (e <= nowSec) revokedTokenHashes.delete(h);
     }
-    revokedTokenHashes.set(hashInviteToken(cleaned), exp);
+    const tokenHash = hashInviteToken(cleaned);
+    revokedTokenHashes.set(tokenHash, exp);
+    void firestoreRepo
+      .saveRevokedToken(tokenHash, exp)
+      .catch((e) => console.error("[firestore] saveRevokedToken:", e instanceof Error ? e.message : e));
     return true;
   } catch {
     return false;
   }
+}
+
+export function hydrateRevokedTokens(entries: Array<{ tokenHash: string; expUnixSec: number }>): number {
+  const nowSec = Math.floor(Date.now() / 1000);
+  let loaded = 0;
+  for (const e of entries) {
+    if (e.tokenHash && Number.isFinite(e.expUnixSec) && e.expUnixSec > nowSec) {
+      revokedTokenHashes.set(e.tokenHash, e.expUnixSec);
+      loaded++;
+    }
+  }
+  return loaded;
+}
+
+/** Test helper: clears process-local revocation cache to simulate a server restart. */
+export function resetRevocationLedger(): void {
+  revokedTokenHashes.clear();
 }
 
 export function isTokenRevoked(cleaned: string): boolean {

@@ -7,7 +7,7 @@ import type {
   TeacherAudioState,
 } from "../shared/contracts.js";
 import { UpdatePointerSchema, UpdatePreferenceSchema } from "../shared/schemas.js";
-import { verifyAuthTokenAsync } from "./auth.js";
+import { verifyAuthTokenAsync, verifySignedTokenSync } from "./auth.js";
 import { config } from "./config.js";
 import { store, toPublicLearnerMetrics } from "./store.js";
 import { LiveTranslateManager } from "./ai/liveTranslate.js";
@@ -15,6 +15,7 @@ import { LiveTranslateManager } from "./ai/liveTranslate.js";
 interface AuthedSocket extends Socket {
   data: {
     auth?: AuthSession;
+    rawToken?: string;
     classroomId?: string;
     preferredLang?: LanguageCode;
     captionsOnly?: boolean;
@@ -166,6 +167,8 @@ export function attachSocketHub(httpServer: HttpServer): ClassroomSocketHub {
       .then((session) => {
         if (!session) return next(new Error("Unauthorized: valid auth token required."));
         socket.data.auth = session;
+        // Retain raw token strictly in server memory for continuous expiry/revocation checks (SEC-07)
+        socket.data.rawToken = token;
         return next();
       })
       .catch(() => next(new Error("Unauthorized: token verification failed.")));
@@ -188,6 +191,21 @@ export function attachSocketHub(httpServer: HttpServer): ClassroomSocketHub {
 
   io.on("connection", (socket: AuthedSocket) => {
     const auth = socket.data.auth!;
+
+    /** SEC-07: continuously ensure long-lived sockets cannot act after logout, expiry, or revocation. */
+    const ensureStillAuthorized = async (requireTeacher = false): Promise<AuthSession | null> => {
+      const fresh = await verifyAuthTokenAsync(socket.data.rawToken);
+      if (!fresh || (requireTeacher && fresh.role !== "teacher")) {
+        socket.emit("system:notice", {
+          message: "Session expired or revoked. Please sign in again.",
+          timestamp: new Date().toISOString(),
+        });
+        socket.disconnect(true);
+        return null;
+      }
+      socket.data.auth = fresh;
+      return fresh;
+    };
 
     const leavePreviousSubscriptions = (classroomId: string) => {
       for (const lang of ["ta", "hi", "en"] as LanguageCode[]) {
@@ -224,7 +242,8 @@ export function attachSocketHub(httpServer: HttpServer): ClassroomSocketHub {
         }
         socket.data.classroomId = classroomId;
         socket.join(memberRoom(classroomId));
-        if (member.role === "teacher") {
+        // SEC-01: require BOTH stored classroom role AND current verified auth role for teacher room
+        if (member.role === "teacher" && auth.role === "teacher") {
           socket.join(teacherRoom(classroomId));
         } else {
           socket.join(learnerRoom(classroomId));
@@ -271,7 +290,9 @@ export function attachSocketHub(httpServer: HttpServer): ClassroomSocketHub {
       try {
         const classroomId = socket.data.classroomId;
         if (!classroomId) throw new Error("Not in a classroom.");
-        store.requireTeacherOwner(classroomId, auth.uid);
+        const currentAuth = await ensureStillAuthorized(true);
+        if (!currentAuth) return;
+        store.requireTeacherOwner(classroomId, currentAuth.uid, currentAuth.role);
         const state = payload?.state;
         if (state !== "live" && state !== "muted" && state !== "stopped") {
           throw new Error("Invalid audio state.");
@@ -315,8 +336,16 @@ export function attachSocketHub(httpServer: HttpServer): ClassroomSocketHub {
     socket.on("teacher:audio:chunk", (chunk: unknown) => {
       const classroomId = socket.data.classroomId;
       if (!classroomId) return;
+      const rawTok = socket.data.rawToken;
+      if (rawTok && (rawTok.startsWith("vsp_") || rawTok.startsWith("vsl_"))) {
+        const fresh = verifySignedTokenSync(rawTok);
+        if (!fresh || fresh.role !== "teacher") {
+          socket.disconnect(true);
+          return;
+        }
+      }
       try {
-        store.requireTeacherOwner(classroomId, auth.uid);
+        store.requireTeacherOwner(classroomId, auth.uid, socket.data.auth?.role);
       } catch {
         return;
       }
@@ -342,12 +371,15 @@ export function attachSocketHub(httpServer: HttpServer): ClassroomSocketHub {
       liveManager.forwardTeacherPcm(classroomId, buf);
     });
 
-    socket.on("teacher:pointer", (payload: unknown, ack?: (res: unknown) => void) => {
+    socket.on("teacher:pointer", async (payload: unknown, ack?: (res: unknown) => void) => {
       try {
         const classroomId = socket.data.classroomId;
         if (!classroomId) throw new Error("Not in a classroom.");
+        const currentAuth = await ensureStillAuthorized(true);
+        if (!currentAuth) return;
+        store.requireTeacherOwner(classroomId, currentAuth.uid, currentAuth.role);
         const parsed = UpdatePointerSchema.parse(payload);
-        const pointer = store.updatePointer(classroomId, auth.uid, parsed.materialId, parsed.pageNumber);
+        const pointer = store.updatePointer(classroomId, currentAuth.uid, parsed.materialId, parsed.pageNumber);
         io.to(memberRoom(classroomId)).emit("pointer:update", pointer);
         ack?.({ ok: true, pointer });
       } catch (err) {

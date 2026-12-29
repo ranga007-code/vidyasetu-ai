@@ -35,7 +35,7 @@ import {
   type CaptionStore,
 } from "@shared/captions";
 import { api, clearAuth, getAuthSession, saveAuth } from "../lib/api";
-import { isFirebaseClientConfigured, signInTeacherWithGoogle } from "../lib/firebase";
+import { isFirebaseClientConfigured, signInTeacherWithGoogle, signOutFirebase } from "../lib/firebase";
 import { connectClassroomSocket } from "../lib/socket";
 import { startTeacherMicCapture, type MicCaptureController } from "../lib/audio";
 import { ParticipationDashboard } from "../components/ParticipationDashboard";
@@ -617,9 +617,12 @@ export function TeacherStudio({ onNavigate }: { onNavigate: (path: string) => vo
               variant="secondary"
               size="sm"
               onClick={() => {
-                clearAuth();
-                setSession(null);
-                setState(null);
+                // SEC-06: invoke backend token revocation + Firebase sign-out before clearing local state
+                void Promise.allSettled([api.logout(), signOutFirebase()]).finally(() => {
+                  clearAuth();
+                  setSession(null);
+                  setState(null);
+                });
               }}
             >
               Sign out

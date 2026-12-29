@@ -1,7 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
-import { issueSignedSessionToken, revokeSignedToken, verifyAuthToken } from "../server/auth.js";
+import {
+  hashInviteToken,
+  hydrateRevokedTokens,
+  issueSignedSessionToken,
+  resetRevocationLedger,
+  revokeSignedToken,
+  verifyAuthToken,
+} from "../server/auth.js";
 import { SandboxController } from "../server/sandbox.js";
-import { toPublicLearnerMetrics } from "../server/store.js";
+import { store, toPublicLearnerMetrics } from "../server/store.js";
 import type { LiveMetricsSnapshot } from "../shared/contracts.js";
 
 describe("V2 Publication Security Hardening", () => {
@@ -73,5 +80,45 @@ describe("V2 Publication Security Hardening", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("SEC-01: denies teacher owner privileges and strips teacher fields after role downgrade", () => {
+    const room = store.createClassroom({
+      teacherUid: "t_sec01",
+      teacherName: "Former Teacher",
+      title: "SEC-01 Role Check",
+      subject: "Physics",
+    });
+    try {
+      // Stored member.role is still "teacher", but current verified authRole is downgraded to "learner"
+      expect(() => store.requireTeacherOwner(room.classroomId, "t_sec01", "learner")).toThrow(/active teacher role/i);
+      const downgraded = store.buildStatePayload(room.classroomId, "t_sec01", "learner");
+      expect(downgraded.answerKeys).toBeUndefined();
+      expect(downgraded.tallies).toBeUndefined();
+      expect(downgraded.participation).toBeUndefined();
+      // Active verified teacher still retains owner access
+      expect(store.requireTeacherOwner(room.classroomId, "t_sec01", "teacher").summary.classroomId).toBe(room.classroomId);
+      const active = store.buildStatePayload(room.classroomId, "t_sec01", "teacher");
+      expect(active.participation).toBeDefined();
+    } finally {
+      store.closeClassroom(room.classroomId, "t_sec01");
+    }
+  });
+
+  it("SEC-04: retains token revocation after simulated restart via durable hydration", () => {
+    const tok = issueSignedSessionToken(
+      { uid: "l_sec04", role: "learner", displayName: "Restart Test" },
+      "invite-token",
+      3600
+    );
+    const exp = Math.floor(Date.now() / 1000) + 3600;
+    expect(revokeSignedToken(`Bearer ${tok}`)).toBe(true);
+    expect(verifyAuthToken(`Bearer ${tok}`)).toBeNull();
+    // Simulate process restart clearing in-memory cache, then hydrating from Firestore revokedTokens
+    resetRevocationLedger();
+    expect(verifyAuthToken(`Bearer ${tok}`)).not.toBeNull();
+    const loaded = hydrateRevokedTokens([{ tokenHash: hashInviteToken(tok), expUnixSec: exp }]);
+    expect(loaded).toBe(1);
+    expect(verifyAuthToken(`Bearer ${tok}`)).toBeNull();
   });
 });

@@ -378,10 +378,13 @@ export function LearnerView({
               variant="secondary"
               size="sm"
               onClick={() => {
-                clearAuth();
-                sessionStorage.removeItem("vidyasetu_learner_room");
-                setSession(null);
-                setState(null);
+                // SEC-06: revoke signed session token server-side before clearing local state & socket
+                void api.logout().catch(() => undefined).finally(() => {
+                  clearAuth();
+                  sessionStorage.removeItem("vidyasetu_learner_room");
+                  setSession(null);
+                  setState(null);
+                });
               }}
             >
               {copy.leaveClassroom}

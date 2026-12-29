@@ -113,6 +113,28 @@ export const firestoreRepo = {
       .set(report, { merge: true });
   },
 
+  async saveRevokedToken(tokenHash: string, expUnixSec: number): Promise<void> {
+    if (!config.useFirestore) return;
+    await getFirestoreDb()
+      .collection("revokedTokens")
+      .doc(tokenHash)
+      .set({ tokenHash, expUnixSec, revokedAt: new Date().toISOString() });
+  },
+
+  async loadRevokedTokens(): Promise<Array<{ tokenHash: string; expUnixSec: number }>> {
+    if (!config.useFirestore) return [];
+    const nowSec = Math.floor(Date.now() / 1000);
+    const snap = await getFirestoreDb()
+      .collection("revokedTokens")
+      .where("expUnixSec", ">", nowSec)
+      .limit(2000)
+      .get();
+    return snap.docs.map((d) => {
+      const data = d.data() as { tokenHash: string; expUnixSec: number };
+      return { tokenHash: data.tokenHash, expUnixSec: Number(data.expUnixSec) };
+    });
+  },
+
   async loadActiveClassrooms(): Promise<
     Array<{
       summary: ClassroomSummary;

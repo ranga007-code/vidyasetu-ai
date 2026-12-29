@@ -23,7 +23,7 @@ export function createAssessmentsRouter(hub: ClassroomSocketHub): Router {
     async (req, res) => {
       try {
         const classroomId = String(req.params.id);
-        store.requireTeacherOwner(classroomId, req.auth!.uid);
+        store.requireTeacherOwner(classroomId, req.auth!.uid, req.auth!.role);
 
         const parsed = GenerateAssessmentSchema.parse(req.body);
         const material = store.getMaterial(classroomId, parsed.materialId);
@@ -142,7 +142,7 @@ export function createAssessmentsRouter(hub: ClassroomSocketHub): Router {
     async (req, res) => {
       try {
         const classroomId = String(req.params.id);
-        const bucket = store.requireTeacherOwner(classroomId, req.auth!.uid);
+        const bucket = store.requireTeacherOwner(classroomId, req.auth!.uid, req.auth!.role);
 
         const assessmentId = String(req.params.aid);
         const assessment = bucket.assessments.get(assessmentId);
@@ -212,7 +212,8 @@ export function createAssessmentsRouter(hub: ClassroomSocketHub): Router {
     try {
       const classroomId = String(req.params.id);
       const { member } = store.requireMember(classroomId, req.auth!.uid);
-      res.json({ reports: store.computeVerificationReports(classroomId, member.role !== "teacher") });
+      const isActiveTeacher = member.role === "teacher" && req.auth!.role === "teacher";
+      res.json({ reports: store.computeVerificationReports(classroomId, !isActiveTeacher) });
     } catch (err: unknown) {
       const e = err as { status?: number; message?: string };
       res.status(e.status ?? 403).json({ error: e.message ?? "Forbidden." });

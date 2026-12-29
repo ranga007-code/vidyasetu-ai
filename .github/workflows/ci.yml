@@ -39,3 +39,6 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Informational production dependency audit (non-blocking until Zod v4)
+        run: npm audit --omit=dev --audit-level=high || true

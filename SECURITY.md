@@ -31,3 +31,12 @@ Report security findings privately to the repository maintainer via GitHub **Pri
 - **In-memory sandbox quotas:** Reset on container restart; operational abuse controls, not guaranteed cloud billing caps.
 
 See [THREAT_MODEL.md](./THREAT_MODEL.md) and [docs/security/](./docs/security/) for detailed findings and defect closure history.
+
+## Post-RC7 Hardening Addendum (GitHub `main`)
+*(Applied to the public GitHub repository; live Cloud Run hackathon deployment remains frozen on RC7 `vidyasetu-ai-00017-z2q`.)*
+- **SEC-01 (Closed in code):** Every privileged REST & Socket.IO operation enforces **both** stored classroom ownership **and** current verified `authRole === "teacher"`. Downgraded former educators immediately lose teacher state/owner access.
+- **SEC-04 (Closed in code):** Revoked session token hashes persist to Firestore (`revokedTokens/{tokenHash}`) and re-hydrate on startup when `USE_FIRESTORE=true` (unit tested across simulated restart).
+- **SEC-06 (Closed in code):** Both `TeacherStudio` and `LearnerView` sign-out flows call `POST /api/auth/logout` (and `signOutFirebase()` for teachers) before clearing `sessionStorage` and disconnecting Socket.IO.
+- **SEC-07 (Closed in code):** Long-lived Socket.IO connections continuously re-verify session expiry/revocation on privileged teacher events (sync check on every `teacher:audio:chunk` for `vsp_`/`vsl_`; async check on `teacher:audio:state` and `teacher:pointer`).
+- **SEC-15 (Documented):** Public `/api/healthz` intentionally returns only minimal non-secret UI-mode booleans needed by the login screen (no secrets, limits, or uptime details).
+- **Deferred (Post-Hackathon):** `SEC-02` (`multer 1.x → 2.x`), `SEC-03` (`zod 3.x → 4.x`), `vitest 3.x → 5.x`, `SEC-05` (Redis/Firestore durable AI quotas), `SEC-08` (Identity Platform Google Sign-In replacing shared passphrase), `SEC-12` (Firestore transactions for all mutations), `SEC-13` (dedicated least-privilege SA), `SEC-14` (automated TTL & DSAR erasure).

@@ -398,9 +398,13 @@ class ClassroomStore {
     return { bucket, member };
   }
 
-  requireTeacherOwner(classroomId: string, uid: string): ClassroomBucket {
+  requireTeacherOwner(classroomId: string, uid: string, authRole?: Role): ClassroomBucket {
     const bucket = this.classrooms.get(classroomId);
     if (!bucket) throw Object.assign(new Error("Classroom not found."), { status: 404 });
+    // SEC-01: enforce BOTH current verified auth role AND stored classroom ownership
+    if (authRole !== undefined && authRole !== "teacher") {
+      throw Object.assign(new Error("Forbidden: active teacher role required."), { status: 403 });
+    }
     if (bucket.summary.teacherUid !== uid) {
       throw Object.assign(new Error("Forbidden: teacher owner access required."), { status: 403 });
     }
@@ -1026,9 +1030,10 @@ class ClassroomStore {
     return reports;
   }
 
-  buildStatePayload(classroomId: string, uid: string): ClassroomStatePayload {
+  buildStatePayload(classroomId: string, uid: string, authRole?: Role): ClassroomStatePayload {
     const { bucket, member } = this.requireMember(classroomId, uid);
-    const isTeacher = member.role === "teacher";
+    // SEC-01: downgrade immediately if current verified auth role is no longer teacher
+    const isTeacher = member.role === "teacher" && (authRole === undefined || authRole === "teacher");
 
     const materials: LessonMaterialMeta[] = [...bucket.materials.values()].map((m) => ({
       materialId: m.materialId,
